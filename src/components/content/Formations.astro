@@ -46,7 +46,11 @@ import Card from '../item/Card.astro';
                         <div class="qualiopi-intro-text">
                             <strong>Organisme certifi&eacute; Qualiopi</strong>
                             <Paragraph variant="main">La certification qualit&eacute; a &eacute;t&eacute; d&eacute;livr&eacute;e au titre de la cat&eacute;gorie d'actions suivante : <strong>Actions de formation</strong>.</Paragraph>
+                            <a class="qualiopi-certif-link" href={"/documents/certificat-qualiopi.pdf"} target={"_blank"} rel={"noopener"}>Voir notre certificat (PDF)</a>
                         </div>
+                        <a class="qualiopi-certif-thumb" href={"/documents/certificat-qualiopi.pdf"} target={"_blank"} rel={"noopener"}>
+                            <Img loading={"lazy"} src={"/images/certificat-qualiopi.webp"} width={360} height={509} alt={"Certificat Qualiopi n° CERT_S0226_0221 délivré par CEVA Solution le 9 avril 2026, valable jusqu'au 8 avril 2029 (PDF)"} transparent />
+                        </a>
                     </div>
                 </div>
                 <div class="intro-visual">
@@ -257,8 +261,25 @@ import Card from '../item/Card.astro';
             font-family: var(--heading-family); font-size: var(--text-main); font-weight: var(--h3-font-weight);
             color: var(--dark-900); margin-bottom: var(--space-1);
         }
+        .qualiopi-certif-link {
+            display: inline-block; margin-top: var(--space-2);
+            font-size: var(--text-small); font-weight: var(--primary-bold);
+            color: var(--link-text); text-decoration: underline; text-underline-offset: 0.2em;
+        }
+        /* Vignette cliquable du certificat (obligation d'affichage sur le site,
+           arrete du 6 juin 2019 modifie) */
+        .qualiopi-certif-thumb {
+            flex-shrink: 0; display: block; width: calc(var(--space-7) * 1.6);
+            margin-left: auto;
+            border: var(--border-width) solid var(--light-300);
+            border-radius: var(--radius-small);
+            overflow: hidden;
+            box-shadow: var(--shadow-surface);
+        }
+        .qualiopi-certif-thumb .image { display: block; width: 100%; height: auto; }
         @media (--mq-training-compact) {
             .qualiopi-intro { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+            .qualiopi-certif-thumb { margin-left: 0; }
         }
 
         /* ============================================

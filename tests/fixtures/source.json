@@ -458,7 +458,7 @@
     ]
   },
   "/formations": {
-    "textHash": "ed41acb39ff2181529b3ba5446cd8c78921f2ff7525c84c5ed7d94b4cfd6f51f",
+    "textHash": "631151a3d6878e3c08be19094b1b3a47f363d4a5b3dc7d84372c638d83b4a44d",
     "metadata": [
       [
         "title",
@@ -506,6 +506,10 @@
       [
         "/images/LogoQualiopi-150dpi-AvecMarianne.png",
         "Certification Qualiopi"
+      ],
+      [
+        "/images/certificat-qualiopi.webp",
+        "Certificat Qualiopi n° CERT_S0226_0221 délivré par CEVA Solution le 9 avril 2026, valable jusqu'au 8 avril 2029 (PDF)"
       ],
       [
         "/photo/20260429_113309.webp",
