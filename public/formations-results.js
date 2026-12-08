@@ -18,9 +18,63 @@
   "use strict";
   var API_BASE = "https://evaremote.com/api/public/formations";
 
+  function formatDay(iso) {
+    return new Date(iso).toLocaleDateString("fr-FR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+
+  function plural(n, word) {
+    return n + " " + word + (n > 1 ? "s" : "");
+  }
+
+  // Méthode de calcul de chaque chiffre (Qualiopi V10, indicateur 2) :
+  // période couverte, source et nombre de répondants. Rien n'est affiché si
+  // l'API ne renvoie pas encore ces informations.
+  function renderMethod(data, hasSat, hasNps, hasObjectifs) {
+    if (!data.periodStart || !data.periodEnd) return "";
+    var items = [
+      "<li><strong>Période&nbsp;:</strong> " + plural(data.sessionsCount, "session") +
+        " terminée" + (data.sessionsCount > 1 ? "s" : "") + " entre le " + formatDay(data.periodStart) +
+        " et le " + formatDay(data.periodEnd) + ", sessions annulées exclues.</li>",
+      "<li><strong>Stagiaires formés&nbsp;:</strong> stagiaires inscrits à ces sessions.</li>",
+    ];
+    if (hasSat) {
+      items.push(
+        "<li><strong>Satisfaction moyenne&nbsp;:</strong> moyenne des notes de 1 à 5 données aux questions notées du questionnaire de fin de formation&nbsp;; " +
+          data.satisfactionRespondents + " stagiaire" + (data.satisfactionRespondents > 1 ? "s" : "") + " sur " +
+          data.traineesAccueillisTotal + " l'" + (data.satisfactionRespondents > 1 ? "ont" : "a") + " rempli.</li>"
+      );
+    }
+    if (hasNps) {
+      items.push(
+        "<li><strong>NPS&nbsp;:</strong> part des notes de 9 ou 10, moins part des notes de 0 à 6, à la question «&nbsp;Sur une échelle de 0 à 10, recommanderiez-vous cette formation à un collègue ou un ami&nbsp;?&nbsp;», sur " +
+          plural(data.npsRespondents, "réponse") + ".</li>"
+      );
+    }
+    if (hasObjectifs) {
+      items.push(
+        "<li><strong>Objectifs pédagogiques atteints&nbsp;:</strong> part des stagiaires évalués pour qui le formateur juge les objectifs atteints (tous les exercices d'évaluation notés «&nbsp;acquis&nbsp;»), sur " +
+          plural(data.objectifsEvaluated, "stagiaire") + " évalué" + (data.objectifsEvaluated > 1 ? "s" : "") + ".</li>"
+      );
+    }
+    items.push(
+      "<li><strong>Source&nbsp;:</strong> questionnaires remplis par les stagiaires et grilles d'évaluation des formateurs, enregistrés dans notre logiciel de gestion des formations.</li>"
+    );
+    return (
+      '<div class="lads-results-method">' +
+        '<p class="lads-results-method-title">Comment ces chiffres sont calculés</p>' +
+        "<ul>" + items.join("") + "</ul>" +
+      "</div>"
+    );
+  }
+
   function renderResults(container, data) {
     var hasSat = data.satisfactionAverage !== null;
     var hasNps = data.npsScore !== null;
+    var hasObjectifs = data.objectifsAtteintsRate > 0;
     var lastDate = new Date(data.lastUpdated).toLocaleDateString("fr-FR", {
       day: "2-digit",
       month: "long",
@@ -55,7 +109,7 @@
             '<div class="lads-results-label">sessions réalisées</div>' +
           '</div>' +
         '</div>' +
-        (data.objectifsAtteintsRate > 0
+        (hasObjectifs
           ? '<div class="lads-results-bar-wrap">' +
               '<div class="lads-results-bar-label">' +
                 '<span>Objectifs pédagogiques atteints</span>' +
@@ -66,6 +120,7 @@
               '</div>' +
             '</div>'
           : '') +
+        renderMethod(data, hasSat, hasNps, hasObjectifs) +
         '<div class="lads-results-footer">' +
           'Données mises à jour le ' + lastDate +
           (data.responseRate > 0

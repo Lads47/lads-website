@@ -95,6 +95,30 @@
   transition: width var(--hover-duration) ease;
 }
 
+.lads-results-method{
+  font-size: var(--text-small);
+  color: var(--text-2);
+  line-height: var(--line-height-medium);
+  margin-top: var(--space-4);
+}
+
+.lads-results-method-title{
+  margin: 0 0 var(--space-2);
+  font-weight: var(--primary-bold);
+  color: var(--dark-900);
+}
+
+.lads-results-method ul{
+  margin: 0;
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.lads-results-method strong{
+  color: var(--dark-900);
+}
+
 .lads-results-footer{
   font-size: var(--text-small);
   color: var(--text-2);
