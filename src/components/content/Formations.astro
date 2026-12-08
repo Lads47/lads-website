@@ -78,6 +78,7 @@ import Card from '../item/Card.astro';
                         <Paragraph variant="main">D&eacute;veloppez vos comp&eacute;tences sur vMix pour produire, habiller et diffuser des contenus live professionnels.</Paragraph>
                         <div class="tech-spec">
                             <span>5 jours (35h)</span>
+                            <span>Non certifiante</span>
                             <span>Pr&eacute;sentiel</span>
                             <span>Marmande (47)</span>
                         </div>
@@ -93,6 +94,7 @@ import Card from '../item/Card.astro';
                         <Paragraph variant="main">L'IA &eacute;volue &agrave; un rythme in&eacute;dit, et les agents IA transforment d&eacute;j&agrave; la fa&ccedil;on dont les entreprises fonctionnent. Une journ&eacute;e pour faire le tri et passer &agrave; l'action.</Paragraph>
                         <div class="tech-spec">
                             <span>1 jour (7h)</span>
+                            <span>Non certifiante</span>
                             <span>Pr&eacute;sentiel</span>
                             <span>Marmande (47)</span>
                         </div>
@@ -184,6 +186,10 @@ import Card from '../item/Card.astro';
             margin: var(--space-4) auto 0;
         }
         .divider-left { margin: var(--space-4) 0 0 0; }
+
+        /* Infos clés des cartes du catalogue (durée, reconnaissance, modalité, lieu) :
+           espacées pour se lire comme des étiquettes distinctes. */
+        .tech-spec { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 
         .btn {
             display: inline-block; padding: var(--space-3) var(--space-6);
