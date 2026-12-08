@@ -46,7 +46,7 @@ async function contextFor(viewport, scenario = 'empty', javascript = true) {
       if (scenario === 'error') return route.fulfill({ status: 503, body: '{}', contentType: 'application/json' });
       const body = url.pathname.endsWith('/upcoming-sessions')
         ? { sessions: scenario === 'sessions' ? [{ dateDebut: '2027-02-01T09:00:00', dateFin: '2027-02-05T17:00:00', inscriptionUrl: 'https://evaremote.com/inscription-test', placesRestantes: 2 }] : [] }
-        : { hasEnoughData: scenario === 'results', traineesAccueillisTotal: 12, satisfactionAverage: 4.8, npsScore: 80, sessionsCount: 3, objectifsAtteintsRate: 90, responseRate: 85, lastUpdated: '2026-11-01' };
+        : { hasEnoughData: scenario === 'results', traineesAccueillisTotal: 12, satisfactionAverage: 4.8, npsScore: 80, sessionsCount: 3, objectifsAtteintsRate: 90, responseRate: 85, lastUpdated: '2026-11-01', periodStart: '2026-01-12T08:00:00.000Z', periodEnd: '2026-10-16T16:00:00.000Z', satisfactionRespondents: 10, npsRespondents: 9, objectifsEvaluated: 11 };
       return route.fulfill({ json: body });
     }
     const type = route.request().resourceType();
@@ -217,6 +217,11 @@ try {
         if (scenario === 'results') {
           assert.match(await page.locator('[data-formation-results-code]').innerText(), /4.8/);
           assert.doesNotMatch(await page.locator('[data-formation-results-code]').innerText(), /undefined|NaN/);
+          const method = await page.locator('.lads-results-method').innerText();
+          assert.match(method, /12 janvier 2026/);
+          assert.match(method, /10 stagiaires sur 12 l'ont rempli/);
+          assert.match(method, /9 réponses/);
+          assert.match(method, /11 stagiaires évalués/);
         }
       }
       await context.close();
